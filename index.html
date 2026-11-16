@@ -1,261 +1,1065 @@
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Roshan BK | IT Engineer Portfolio</title>
-    <link rel="stylesheet" href="style.css">
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Roshan BK | IT Engineer Portfolio</title>
+
+<style>
+
+/* 基本設定 */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, "Meiryo", sans-serif;
+    background: #f0f4f8;
+    color: #263238;
+    line-height: 1.8;
+}
+
+/* ヘッダー */
+
+header {
+    background: linear-gradient(135deg, #102a43, #2563eb);
+    color: white;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+header h1 {
+    font-size: 45px;
+    margin: 10px;
+    letter-spacing: 2px;
+}
+
+header p {
+    font-size: 20px;
+}
+
+.tagline {
+    color: #bae6fd;
+}
+
+/* ナビゲーション */
+
+nav {
+    background: #102a43;
+    text-align: center;
+    padding: 18px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 12px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #38bdf8;
+}
+
+/* メイン */
+
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 25px;
+}
+
+section {
+    margin-bottom: 45px;
+}
+
+h2 {
+    color: #2563eb;
+    border-left: 5px solid #2563eb;
+    padding-left: 12px;
+}
+
+h3 {
+    color: #2563eb;
+}
+
+/* プロフィール写真 */
+
+.profile-photo {
+    display: block;
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #2563eb;
+    margin: 0 auto 25px;
+}
+
+/* カード */
+
+.card {
+    background: white;
+    padding: 25px;
+    margin: 18px 0;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px #00000015;
+}
+
+/* スキル */
+
+.skills {
+    display: grid;
+    grid-template-columns:
+    repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+}
+
+.skill-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    border-top: 4px solid #2563eb;
+    box-shadow: 0 4px 12px #00000015;
+    transition: 0.3s;
+}
+
+.skill-card:hover {
+    transform: translateY(-5px);
+}
+
+/* ボタン */
+
+.button {
+    display: inline-block;
+    background: #2563eb;
+    color: white;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 7px;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 16px;
+    margin: 7px 0;
+}
+
+.button:hover {
+    background: #1d4ed8;
+}
+
+.reset-button {
+    background: #64748b;
+    color: white;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.reset-button:hover {
+    background: #475569;
+}
+
+/* お問い合わせフォーム */
+
+.contact-form {
+    background: #f5f7fa;
+    padding: 25px;
+    margin-top: 20px;
+    border-radius: 10px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-top: 15px;
+    margin-bottom: 5px;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+textarea {
+    resize: vertical;
+}
+
+.contact-form button {
+    margin-top: 20px;
+}
+
+/* 計算機 */
+
+.calculator input,
+.calculator select {
+    margin-bottom: 15px;
+}
+
+#result {
+    font-size: 24px;
+    font-weight: bold;
+    color: #2563eb;
+}
+
+/* ダークモード */
+
+body.dark {
+    background: #0f172a;
+    color: #f1f5f9;
+}
+
+body.dark .card,
+body.dark .skill-card,
+body.dark .contact-form {
+    background: #1e293b;
+}
+
+body.dark h2,
+body.dark h3,
+body.dark #result {
+    color: #7dd3fc;
+}
+
+body.dark a:not(.button) {
+    color: #7dd3fc;
+}
+
+body.dark input,
+body.dark select,
+body.dark textarea {
+    background: #334155;
+    color: white;
+    border-color: #64748b;
+}
+
+/* フッター */
+
+footer {
+    background: #102a43;
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+/* トップボタン */
+
+#topButton {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+/* スマートフォン対応 */
+
+@media screen and (max-width: 600px) {
+
+    header h1 {
+        font-size: 32px;
+    }
+
+    header {
+        padding: 35px 15px;
+    }
+
+    nav {
+        position: static;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 7px;
+        font-size: 14px;
+    }
+
+    main {
+        padding: 15px;
+    }
+
+    .skills {
+        grid-template-columns: 1fr;
+    }
+
+    .card,
+    .skill-card,
+    .contact-form {
+        padding: 18px;
+    }
+
+}
+
+</style>
+
 </head>
 
 <body>
 
+<!-- ヘッダー -->
+
 <header>
-    <h1>Roshan BK</h1>
-    <p>IT Engineer Portfolio</p>
-    <p class="tagline">ITを学び、未来へつなげる</p>
+
+<h1>Roshan BK</h1>
+
+<p>IT Engineer Portfolio</p>
+
+<p class="tagline">
+ITを学び、未来へつなげる
+</p>
+
+<button class="button"
+onclick="toggleDark()">
+
+🌙 Dark / Light Mode
+
+</button>
+
+<p id="clock"></p>
+
 </header>
 
+
+<!-- ナビゲーション -->
+
 <nav>
-    <a href="#about">About</a>
-    <a href="#skills">Skills</a>
-    <a href="#projects">Projects</a>
-    <a href="#education">Education</a>
-    <a href="#contact">Contact</a>
+
+<a href="#about">About</a>
+
+<a href="#skills">Skills</a>
+
+<a href="#projects">Projects</a>
+
+<a href="#education">Education</a>
+
+<a href="#contact">Contact</a>
+
 </nav>
+
 
 <main>
 
+
+<!-- 自己紹介 -->
+
 <section id="about">
-    <h2>About Me</h2>
 
-        <div class="card">
+<h2>About Me</h2>
 
-    <img src="D27F6E46-1B31-478A-BAFC-B58C9199B82A.png"
-         alt="Roshan BK"
-         class="profile-photo">
+<div class="card">
 
-    <h3>自己紹介</h3>
+<img
+src="D27F6E46-1B31-478A-BAFC-B58C9199B82A.png"
+alt="Roshan BK"
+class="profile-photo">
 
-        <p>
-            はじめまして。Roshan BKです。
-            現在、日本の専門学校でITについて勉強しています。
-        </p>
+<h3>自己紹介</h3>
 
-        <p>
-            Java、HTML、CSS、JavaScriptなどの
-            プログラミングやWeb制作を学んでいます。
-        </p>
+<p>
+はじめまして。Roshan BKです。
+現在、日本の専門学校でITについて勉強しています。
+</p>
 
-        <p>
-            将来は日本でITエンジニアとして働き、
-            技術を身につけながら成長していきたいと考えています。
-        </p>
-    </div>
+<p>
+Java、HTML、CSS、JavaScriptなどの
+プログラミングやWeb制作を学んでいます。
+</p>
+
+<p>
+将来は日本でITエンジニアとして働き、
+技術を身につけながら成長していきたいと
+考えています。
+</p>
+
+</div>
+
 </section>
 
+
+<!-- ITスキル -->
 
 <section id="skills">
-    <h2>Skills</h2>
 
-    <div class="skills">
+<h2>Skills</h2>
 
-        <div class="skill-card">
-            <h3>☕ Java</h3>
-            <p>基本文法、オブジェクト指向などを学習しています。</p>
-        </div>
+<div class="skills">
 
-        <div class="skill-card">
-            <h3>🌐 HTML / CSS</h3>
-            <p>レスポンシブなWebサイトを制作できます。</p>
-        </div>
 
-        <div class="skill-card">
-            <h3>⚡ JavaScript</h3>
-            <p>Webページに動きをつける基本的な技術を学習しています。</p>
-        </div>
+<div class="skill-card">
 
-        <div class="skill-card">
-            <h3>📝 WordPress</h3>
-            <p>Webサイトの作成・更新について学習しています。</p>
-        </div>
+<h3>☕ Java</h3>
 
-        <div class="skill-card">
-            <h3>🖥️ PC / Network</h3>
-            <p>パソコンとネットワークの基礎知識があります。</p>
-        </div>
+<p>
+基本文法、条件分岐、繰り返し、
+オブジェクト指向などを学習しています。
+</p>
 
-        <div class="skill-card">
-            <h3>🐙 GitHub</h3>
-            <p>GitHubを使ったコード管理とWebサイト公開を学習しています。</p>
-        </div>
+</div>
 
-    </div>
+
+<div class="skill-card">
+
+<h3>🌐 HTML</h3>
+
+<p>
+Webページの基本構造を作成できます。
+</p>
+
+</div>
+
+
+<div class="skill-card">
+
+<h3>🎨 CSS</h3>
+
+<p>
+Webページのデザインやレイアウト、
+レスポンシブ対応を学習しています。
+</p>
+
+</div>
+
+
+<div class="skill-card">
+
+<h3>⚡ JavaScript</h3>
+
+<p>
+Webページに動きをつける基本的な
+技術を学習しています。
+</p>
+
+</div>
+
+
+<div class="skill-card">
+
+<h3>📝 WordPress</h3>
+
+<p>
+Webサイトの作成・更新について
+学習しています。
+</p>
+
+</div>
+
+
+<div class="skill-card">
+
+<h3>🖥️ PC / Network</h3>
+
+<p>
+パソコン、IP、DNS、TCP/IPなどの
+基礎知識があります。
+</p>
+
+</div>
+
+
+<div class="skill-card">
+
+<h3>🐙 GitHub</h3>
+
+<p>
+GitHubを使ったコード管理と
+Webサイト公開を学習しています。
+</p>
+
+</div>
+
+
+<div class="skill-card">
+
+<h3>📊 Microsoft Office</h3>
+
+<p>
+Word、Excel、PowerPointなどを
+使用できます。
+</p>
+
+</div>
+
+</div>
+
 </section>
 
-    <div class="skills">
 
-        <div class="skill-card">
-            <h3>HTML</h3>
-            <p>Webページの基本構造を作成できます。</p>
-        </div>
-
-        <div class="skill-card">
-            <h3>CSS</h3>
-            <p>Webページのデザインやレイアウトを作成できます。</p>
-        </div>
-
-        <div class="skill-card">
-            <h3>JavaScript</h3>
-            <p>基本的なJavaScriptを学習しています。</p>
-        </div>
-
-        <div class="skill-card">
-            <h3>Java</h3>
-            <p>学校でJavaプログラミングを学習しています。</p>
-        </div>
-
-        <div class="skill-card">
-            <h3>Network</h3>
-            <p>IP、DNS、TCP/IPなどの基礎を学習しています。</p>
-        </div>
-
-        <div class="skill-card">
-            <h3>WordPress</h3>
-            <p>基本的なWebサイト制作を学習しています。</p>
-        </div>
-
-    </div>
-</section>
-
+<!-- 制作物 -->
 
 <section id="projects">
-    <h2>Projects</h2>
 
-    <div class="card">
-        <h3>IT World Website</h3>
+<h2>Projects</h2>
 
-        <p>
-            HTMLとCSSを使って作成したWebサイトです。
-            IT、プログラミング、ネットワーク、
-            サイバーセキュリティについて紹介しています。
-        </p>
 
-        <p>
-            GitHubを利用してソースコードを管理し、
-            GitHub PagesでWebサイトを公開しました。
-        </p>
+<div class="card">
 
-        <a class="button"
-           href="https://roshanbk1973.github.io/IT-WORLD-/"
-           target="_blank">
-           View Project
-        </a>
-    </div>
-    <div class="card">
-    <h3>Java Simple Calculator</h3>
+<h3>🌐 IT World Website</h3>
 
-    <p>
-        Javaを使って作成したシンプルな計算機です。
-        足し算、引き算、掛け算、割り算ができます。
-    </p>
+<p>
+HTMLとCSSを使って作成したWebサイトです。
+IT、プログラミング、ネットワーク、
+サイバーセキュリティについて紹介しています。
+</p>
 
-    <p>
-        Scanner、switch文、if文などJavaの基本機能を使用しました。
-    </p>
+<p>
+GitHubを利用してソースコードを管理し、
+GitHub PagesでWebサイトを公開しました。
+</p>
 
-    <a class="button"
-       href="https://github.com/Roshanbk1973/IT-WORLD-/blob/main/SimpleCalculator.java"
-       target="_blank">
-        View Java Code
-    </a>
+<a class="button"
+href="https://roshanbk1973.github.io/IT-WORLD-/"
+target="_blank"
+rel="noopener">
+
+View Project
+
+</a>
+
 </div>
+
+
+<div class="card">
+
+<h3>☕ Java Simple Calculator</h3>
+
+<p>
+Javaを使って作成したシンプルな計算機です。
+足し算、引き算、掛け算、割り算ができます。
+</p>
+
+<p>
+Scanner、switch文、if文など
+Javaの基本機能を使用しました。
+</p>
+
+<a class="button"
+href="https://github.com/Roshanbk1973/IT-WORLD-/blob/main/SimpleCalculator.java"
+target="_blank"
+rel="noopener">
+
+View Java Code
+
+</a>
+
+</div>
+
+
+<!-- Web計算機 -->
+
+<div class="card calculator">
+
+<h3>🧮 Web Calculator</h3>
+
+<p>
+JavaScriptを使った計算機です。
+</p>
+
+<label for="number1">数字1</label>
+
+<input type="number"
+id="number1"
+placeholder="数字を入力">
+
+
+<label for="operator">計算方法</label>
+
+<select id="operator">
+
+<option value="+">足し算（＋）</option>
+
+<option value="-">引き算（−）</option>
+
+<option value="*">掛け算（×）</option>
+
+<option value="/">割り算（÷）</option>
+
+</select>
+
+
+<label for="number2">数字2</label>
+
+<input type="number"
+id="number2"
+placeholder="数字を入力">
+
+
+<button class="button"
+onclick="calculate()">
+
+計算する
+
+</button>
+
+<button class="reset-button"
+onclick="clearCalculator()">
+
+クリア
+
+</button>
+
+<p id="result"></p>
+
+</div>
+
 </section>
 
+
+<!-- 学歴・資格 -->
 
 <section id="education">
-    <h2>Education & Qualifications</h2>
 
-    <div class="card">
+<h2>Education & Qualifications</h2>
 
-        <h3>専門学校ニホン国際ITカレッジ</h3>
+<div class="card">
 
-        <p>
-            Java、HTML、CSS、JavaScript、Web制作、ネットワークなどを学習中
-        </p>
+<h3>🏫 専門学校ニホン国際ITカレッジ</h3>
 
-        <p>
-            卒業予定：2027年3月
-        </p>
+<p>
+Java、HTML、CSS、JavaScript、
+Web制作、ネットワークなどを学習中
+</p>
 
-        <h3>Japanese</h3>
+<p>
+卒業予定：2027年3月
+</p>
 
-        <p>JLPT N3</p>
-       <p>JLPT N2 取得に向けて学習中</p>
 
-        <h3>Other Skills</h3>
+<h3>🇯🇵 Japanese</h3>
 
-        <p>
-            Word / Excel / PowerPoint / WordPress / PC Hardware / Network Basics
-        </p>
+<p>JLPT N3</p>
 
-    </div>
+<p>
+JLPT N2 取得に向けて学習中
+</p>
+
+
+<h3>💻 Other Skills</h3>
+
+<p>
+Word / Excel / PowerPoint /
+WordPress / PC Hardware /
+Network Basics
+</p>
+
+</div>
+
 </section>
 
 
+<!-- お問い合わせ -->
+
 <section id="contact">
-    <h2>Contact</h2>
 
-    <div class="card">
-        <h3>お問い合わせ</h3>
+<h2>Contact</h2>
 
-        <p>👤 Name: Roshan BK</p>
+<div class="card">
 
-        <p>
-            📧 Email:
-            <a href="mailto:Roshanbk1973@gmail.com">
-                Roshanbk1973@gmail.com
-            </a>
-        </p>
+<h3>お問い合わせ</h3>
 
-        <p>📍 所在地：千葉県松戸市</p>
+<p>👤 Name: Roshan BK</p>
 
-        <p>
-            ITエンジニアを目指して勉強しています。
-            GitHubで制作物や学習内容を公開しています。
-        </p>
+<p>
 
-        <a href="https://github.com/Roshanbk1973"
-           target="_blank"
-           class="button">
-            My GitHub
-        </a>
-        <hr>
+📧 Email:
 
-<h3>お問い合わせフォーム</h3>
+<a href="mailto:Roshanbk1973@gmail.com">
 
-<form class="contact-form">
-    <label for="name">お名前</label>
-    <input type="text" id="name" placeholder="お名前を入力してください">
+Roshanbk1973@gmail.com
 
-    <label for="email">メールアドレス</label>
-    <input type="email" id="email" placeholder="メールアドレスを入力してください">
+</a>
 
-    <label for="message">メッセージ</label>
-    <textarea id="message" rows="5"
-              placeholder="メッセージを入力してください"></textarea>
+</p>
 
-    <button type="submit" class="button">送信</button>
+<p>
+📍 所在地：千葉県松戸市
+</p>
+
+<p>
+ITエンジニアを目指して勉強しています。
+Web制作やプログラミングについて
+学習しています。
+</p>
+
+<hr>
+
+
+<!-- お問い合わせフォーム -->
+
+<h3>📩 お問い合わせフォーム</h3>
+
+<p>
+ご質問やご意見がございましたら、
+以下のフォームからお問い合わせください。
+</p>
+
+<form class="contact-form"
+action="https://formspree.io/f/mgaooley"
+method="POST">
+
+
+<label for="name">
+
+お名前（必須）
+
+</label>
+
+<input type="text"
+id="name"
+name="name"
+placeholder="お名前を入力してください"
+required>
+
+
+<label for="email">
+
+メールアドレス（必須）
+
+</label>
+
+<input type="email"
+id="email"
+name="email"
+placeholder="メールアドレスを入力してください"
+required>
+
+
+<label for="phone">
+
+電話番号（任意）
+
+</label>
+
+<input type="tel"
+id="phone"
+name="phone"
+placeholder="電話番号を入力してください">
+
+
+<label for="category">
+
+お問い合わせ内容（必須）
+
+</label>
+
+<select id="category"
+name="category"
+required>
+
+<option value="">
+選択してください
+</option>
+
+<option value="ITについて">
+ITについて
+</option>
+
+<option value="Webサイト制作">
+Webサイト制作
+</option>
+
+<option value="仕事について">
+仕事について
+</option>
+
+<option value="プロジェクトについて">
+プロジェクトについて
+</option>
+
+<option value="その他">
+その他
+</option>
+
+</select>
+
+
+<label for="message">
+
+メッセージ（必須）
+
+</label>
+
+<textarea id="message"
+name="message"
+rows="6"
+placeholder="メッセージを入力してください"
+required></textarea>
+
+
+<button type="submit"
+class="button">
+
+送信する
+
+</button>
+
+
+<button type="reset"
+class="reset-button">
+
+クリア
+
+</button>
+
 </form>
-        
-    </div>
+
+</div>
+
 </section>
 
 </main>
 
 
+<!-- フッター -->
+
 <footer>
-    <p>© 2026 Roshan BK | IT Engineer Portfolio</p>
+
+<h3 style="color:white;">
+
+Roshan BK
+
+</h3>
+
+<p>
+IT Engineer Portfolio
+</p>
+
+<p>
+2026年度 卒業制作
+</p>
+
+<p>
+専門学校ニホン国際ITカレッジ
+</p>
+
+<p>
+© 2026 Roshan BK | All Rights Reserved.
+</p>
+
 </footer>
 
+
+<!-- トップに戻る -->
+
+<button id="topButton"
+aria-label="ページの先頭へ"
+onclick="goTop()">
+
+↑
+
+</button>
+
+
+<script>
+
+/* ダークモード */
+
+function toggleDark() {
+
+    document.body.classList.toggle("dark");
+
+    try {
+
+        if (document.body.classList.contains("dark")) {
+
+            localStorage.setItem("theme", "dark");
+
+        } else {
+
+            localStorage.setItem("theme", "light");
+
+        }
+
+    } catch (error) {
+
+        console.log("テーマを保存できません。");
+
+    }
+
+}
+
+
+/* テーマの読み込み */
+
+try {
+
+    if (localStorage.getItem("theme") === "dark") {
+
+        document.body.classList.add("dark");
+
+    }
+
+} catch (error) {
+
+    console.log("テーマを読み込めません。");
+
+}
+
+
+/* 時計 */
+
+function updateClock() {
+
+    let now = new Date();
+
+    document.getElementById("clock").textContent =
+    now.toLocaleString("ja-JP", {
+
+        timeZone: "Asia/Tokyo"
+
+    });
+
+}
+
+setInterval(updateClock, 1000);
+
+updateClock();
+
+
+/* 計算機 */
+
+function calculate() {
+
+    let first =
+    document.getElementById("number1").value;
+
+    let second =
+    document.getElementById("number2").value;
+
+    let operator =
+    document.getElementById("operator").value;
+
+    let result =
+    document.getElementById("result");
+
+
+    if (first === "" || second === "") {
+
+        result.textContent =
+        "数字を入力してください。";
+
+        return;
+
+    }
+
+
+    let a = Number(first);
+
+    let b = Number(second);
+
+    let answer;
+
+
+    switch (operator) {
+
+        case "+":
+
+            answer = a + b;
+
+            break;
+
+
+        case "-":
+
+            answer = a - b;
+
+            break;
+
+
+        case "*":
+
+            answer = a * b;
+
+            break;
+
+
+        case "/":
+
+            if (b === 0) {
+
+                result.textContent =
+                "0で割ることはできません。";
+
+                return;
+
+            }
+
+            answer = a / b;
+
+            break;
+
+    }
+
+
+    result.textContent =
+    "計算結果：" + answer;
+
+}
+
+
+/* 計算機クリア */
+
+function clearCalculator() {
+
+    document.getElementById("number1").value = "";
+
+    document.getElementById("number2").value = "";
+
+    document.getElementById("operator").value = "+";
+
+    document.getElementById("result").textContent = "";
+
+}
+
+
+/* ページの先頭へ */
+
+function goTop() {
+
+    window.scrollTo({
+
+        top: 0,
+
+        behavior: "smooth"
+
+    });
+
+}
+
+</script>
+
 </body>
+
 </html>
