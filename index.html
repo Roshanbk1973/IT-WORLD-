@@ -1,16 +1,18 @@
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>ROSHAN BK | IT WORLD 2.0</title>
+<title>IT WORLD 3.0 | Education & Career Support</title>
 
 <style>
 
 :root {
     --primary: #2563eb;
-    --secondary: #0ea5e9;
+    --secondary: #0891b2;
     --background: #f1f5f9;
     --card: #ffffff;
     --text: #1e293b;
@@ -23,7 +25,7 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 100px;
+    scroll-padding-top: 150px;
 }
 
 body {
@@ -32,7 +34,6 @@ body {
     background: var(--background);
     color: var(--text);
     line-height: 1.8;
-    transition: 0.3s;
 }
 
 body.dark {
@@ -46,13 +47,13 @@ header {
     background: linear-gradient(135deg, #071b44, #2563eb, #0891b2);
     color: white;
     text-align: center;
-    padding: 70px 20px;
+    padding: 65px 20px;
 }
 
 header h1 {
-    font-size: 46px;
-    margin: 10px 0;
+    font-size: clamp(32px, 6vw, 55px);
     letter-spacing: 3px;
+    margin: 10px;
 }
 
 header p {
@@ -62,9 +63,9 @@ header p {
 .profile-photo {
     width: 140px;
     height: 140px;
-    object-fit: cover;
     border-radius: 50%;
     border: 5px solid white;
+    object-fit: cover;
 }
 
 nav {
@@ -81,8 +82,8 @@ nav {
 
 nav a {
     color: white;
-    font-size: 14px;
     text-decoration: none;
+    font-size: 14px;
     font-weight: bold;
 }
 
@@ -91,111 +92,96 @@ nav a:hover {
 }
 
 main {
-    max-width: 1150px;
+    max-width: 1200px;
     margin: auto;
     padding: 20px;
 }
 
 section {
-    margin: 40px 0;
+    margin: 45px 0;
 }
 
 h2 {
     color: var(--secondary);
     border-left: 5px solid var(--primary);
     padding-left: 12px;
-    font-size: 27px;
+}
+
+body.dark h2 {
+    color: #7dd3fc;
+}
+
+.card, .skill-card {
+    background: var(--card);
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 18px #00000015;
 }
 
 .card {
-    background: var(--card);
-    padding: 25px;
     margin: 15px 0;
-    border-radius: 15px;
-    box-shadow: 0 5px 18px #00000012;
-}
-
-.grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    gap: 20px;
 }
 
 .skill-card {
-    background: var(--card);
-    padding: 25px;
-    border-radius: 15px;
-    box-shadow: 0 5px 15px #00000012;
     transition: 0.3s;
 }
 
 .skill-card:hover {
-    transform: translateY(-5px);
+    transform: translateY(-4px);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns:
+    repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
 }
 
 .stat {
+    text-align: center;
     background: var(--card);
     padding: 25px;
-    text-align: center;
     border-radius: 15px;
-    border-bottom: 4px solid var(--primary);
+    border-bottom: 5px solid var(--primary);
 }
 
 .stat strong {
     display: block;
-    color: var(--secondary);
-    font-size: 35px;
-}
-
-.progress {
-    height: 12px;
-    border-radius: 20px;
-    background: #94a3b8;
-    overflow: hidden;
-}
-
-.progress span {
-    display: block;
-    height: 100%;
-    background: linear-gradient(90deg, #2563eb, #22d3ee);
-    border-radius: 20px;
+    font-size: 36px;
+    color: #0891b2;
 }
 
 button, .button {
     display: inline-block;
-    background: var(--primary);
-    color: white;
     border: none;
     border-radius: 8px;
+    background: var(--primary);
+    color: white;
     padding: 12px 20px;
-    margin: 5px 0;
     font-size: 15px;
     cursor: pointer;
     text-decoration: none;
+    margin: 5px 0;
 }
 
-button:hover {
-    filter: brightness(0.9);
+button:hover, .button:hover {
+    filter: brightness(0.85);
 }
 
-input, textarea, select {
+input, select, textarea {
     width: 100%;
     padding: 12px;
     margin: 8px 0;
-    background: var(--card);
     color: var(--text);
+    background: var(--card);
     border: 1px solid var(--border);
     border-radius: 8px;
     font-size: 16px;
 }
 
-input[type="radio"],
-input[type="checkbox"] {
+input[type="checkbox"],
+input[type="radio"] {
     width: auto;
-}
-
-textarea {
-    resize: vertical;
 }
 
 label {
@@ -203,12 +189,55 @@ label {
     margin-top: 10px;
 }
 
+textarea {
+    resize: vertical;
+}
+
+.badge {
+    background: #dbeafe;
+    color: #1d4ed8;
+    display: inline-block;
+    padding: 5px 15px;
+    border-radius: 20px;
+    margin: 4px;
+}
+
+.progress {
+    height: 15px;
+    background: #cbd5e1;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress span {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, #2563eb, #22d3ee);
+    transition: 0.3s;
+}
+
+.result {
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--secondary);
+}
+
+details {
+    padding: 15px;
+    border-bottom: 1px solid var(--border);
+}
+
+summary {
+    cursor: pointer;
+    font-weight: bold;
+}
+
 iframe {
     width: 100%;
-    height: 280px;
+    height: 300px;
+    background: white;
     border: 1px solid var(--border);
     border-radius: 10px;
-    background: white;
 }
 
 #codeEditor {
@@ -218,29 +247,12 @@ iframe {
     min-height: 230px;
 }
 
-.result {
-    font-size: 20px;
-    font-weight: bold;
-    color: var(--secondary);
-}
-
-.badge {
-    display: inline-block;
-    background: #dbeafe;
-    color: #1d4ed8;
-    padding: 5px 14px;
-    margin: 4px;
-    border-radius: 20px;
-}
-
-details {
+.notice {
     padding: 15px;
-    border-bottom: 1px solid var(--border);
-}
-
-summary {
-    font-weight: bold;
-    cursor: pointer;
+    background: #fef3c7;
+    color: #78350f;
+    border-radius: 10px;
+    margin: 15px 0;
 }
 
 footer {
@@ -248,28 +260,28 @@ footer {
     color: white;
     text-align: center;
     padding: 35px 20px;
-    margin-top: 50px;
 }
 
 #topButton {
     position: fixed;
-    bottom: 20px;
     right: 20px;
+    bottom: 20px;
     border-radius: 50%;
     z-index: 101;
 }
 
-@media (max-width: 600px) {
+[hidden] {
+    display: none !important;
+}
 
-    header h1 {
-        font-size: 30px;
-    }
+@media(max-width:600px) {
 
     header {
-        padding: 40px 15px;
+        padding: 35px 15px;
     }
 
     nav {
+        position: static;
         gap: 10px;
     }
 
@@ -281,59 +293,85 @@ footer {
         padding: 12px;
     }
 
-    .card {
+    .card, .skill-card {
         padding: 18px;
     }
 
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
     html {
-        scroll-padding-top: 140px;
+        scroll-padding-top: 20px;
     }
 
 }
 
 </style>
+
 </head>
 
 <body>
 
 <header>
 
-    <img src="D27F6E46-1B31-478A-BAFC-B58C9199B82A.png"
-         alt="ROSHAN BK"
-         class="profile-photo">
+<img src="D27F6E46-1B31-478A-BAFC-B58C9199B82A.png"
+alt="ROSHAN BK"
+class="profile-photo">
 
-    <h1>ROSHAN BK</h1>
+<h1>IT WORLD 3.0</h1>
 
-    <p>IT ENGINEER PORTFOLIO</p>
+<p>IT Education & Career Support System</p>
 
-    <p>IT WORLD 2.0 | ITを学び、未来へつなげる</p>
+<p id="welcomeText">
+ITを学び、日本で働き、未来をつくる。
+</p>
 
-    <button onclick="toggleDark()">
-        🌙 Light / Dark Mode
-    </button>
+<p>Developed by ROSHAN BK</p>
 
-    <a href="#projects" class="button">
-        View Projects
-    </a>
+<button onclick="toggleDark()">
+🌙 Dark / Light Mode
+</button>
 
-    <p id="clock"></p>
+<a href="#jobs" class="button">
+💼 仕事を探す
+</a>
+
+<select id="language" onchange="changeLanguage()"
+style="max-width:220px">
+
+<option value="ja">日本語</option>
+<option value="en">English</option>
+<option value="ne">नेपाली</option>
+<option value="hi">हिन्दी</option>
+
+</select>
+
+<p id="clock"></p>
 
 </header>
 
+
 <nav>
 
-    <a href="#dashboard">Dashboard</a>
-    <a href="#about">About</a>
-    <a href="#it-world">IT World</a>
-    <a href="#skills">Skills</a>
-    <a href="#projects">Projects</a>
-    <a href="#quiz">Quiz</a>
-    <a href="#editor">Code Lab</a>
-    <a href="#interview">Interview</a>
-    <a href="#education">Education</a>
-    <a href="#contact">Contact</a>
+<a href="#dashboard">Home</a>
+<a href="#about">自己紹介</a>
+<a href="#school">学校紹介</a>
+<a href="#learning">IT学習</a>
+<a href="#skills">Skills</a>
+<a href="#projects">Projects</a>
+<a href="#jobs">求人情報</a>
+<a href="#career">就職支援</a>
+<a href="#resume">履歴書</a>
+<a href="#applications">応募管理</a>
+<a href="#japanese">日本語</a>
+<a href="#quiz">IT試験</a>
+<a href="#editor">Code Lab</a>
+<a href="#interview">面接練習</a>
+<a href="#contact">Contact</a>
 
 </nav>
+
 
 <main>
 
@@ -341,29 +379,44 @@ footer {
 
 <section id="dashboard">
 
-<h2>📊 Learning Dashboard</h2>
+<h2>📊 Learning & Career Dashboard</h2>
 
 <div class="grid">
 
-    <div class="stat">
-        <strong>8</strong>
-        学習カテゴリー
-    </div>
+<div class="stat">
+<strong>8</strong>
+IT学習カテゴリー
+</div>
 
-    <div class="stat">
-        <strong>5</strong>
-        クイズ問題
-    </div>
+<div class="stat">
+<strong id="learningPercent">0%</strong>
+学習進捗率
+</div>
 
-    <div class="stat">
-        <strong id="bestScore">0%</strong>
-        最高クイズ得点
-    </div>
+<div class="stat">
+<strong id="bestScore">0%</strong>
+最高クイズ得点
+</div>
 
-    <div class="stat">
-        <strong id="learningPercent">0%</strong>
-        学習進捗率
-    </div>
+<div class="stat">
+<strong id="applicationCount">0</strong>
+応募企業数
+</div>
+
+<div class="stat">
+<strong id="offerCount">0</strong>
+内定数
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>学習進捗</h3>
+
+<div class="progress">
+<span id="learningBar" style="width:0%"></span>
+</div>
 
 </div>
 
@@ -382,17 +435,24 @@ footer {
 
 <p>
 はじめまして。ROSHAN BKです。
-現在、日本の専門学校でITについて勉強しています。
+現在、専門学校ニホン国際ITカレッジで
+ITについて勉強しています。
 </p>
 
 <p>
-Java、HTML、CSS、JavaScript、ネットワーク、
-データベースなどを学習しています。
+Java、HTML、CSS、JavaScript、
+ネットワーク、データベースなどを学習しています。
 </p>
 
 <p>
 将来は日本でITエンジニアとして働き、
-新しい技術を学びながら成長したいです。
+社会に貢献できる人材になりたいです。
+</p>
+
+<p>
+このサイトは、ITを勉強している学生や
+日本で仕事を探している外国人を
+サポートするために制作しました。
 </p>
 
 <span class="badge">Java</span>
@@ -407,22 +467,106 @@ Java、HTML、CSS、JavaScript、ネットワーク、
 </section>
 
 
-<!-- IT WORLD -->
+<!-- SCHOOL -->
 
-<section id="it-world">
+<section id="school">
 
-<h2>🌐 IT World Learning</h2>
+<h2>🏫 学校紹介</h2>
+
+<div class="card">
+
+<h3>専門学校ニホン国際ITカレッジ</h3>
+
+<p>
+私は専門学校ニホン国際ITカレッジで、
+ITやプログラミングの基礎知識と技術を
+学んでいます。
+</p>
+
+<h3>私の学習内容</h3>
+
+<div class="grid">
+
+<div class="skill-card">
+<h3>💻 プログラミング</h3>
+<p>Java・HTML・CSS・JavaScript</p>
+</div>
+
+<div class="skill-card">
+<h3>🌐 ネットワーク</h3>
+<p>IPアドレス・DNS・TCP/IP</p>
+</div>
+
+<div class="skill-card">
+<h3>🗄 データベース</h3>
+<p>データの保存・管理・検索</p>
+</div>
+
+<div class="skill-card">
+<h3>🎨 Web制作</h3>
+<p>Webデザイン・Webシステム開発</p>
+</div>
+
+<div class="skill-card">
+<h3>📊 Office</h3>
+<p>Word・Excel・PowerPoint</p>
+</div>
+
+<div class="skill-card">
+<h3>🎓 卒業制作</h3>
+<p>IT WORLD 3.0</p>
+</div>
+
+</div>
+
+<h3>IT分野の進路例</h3>
+
+<p>
+システムエンジニア /
+プログラマー /
+Webエンジニア /
+ネットワークエンジニア /
+ITサポート
+</p>
+
+<a class="button"
+href="https://www.google.com/search?q=専門学校ニホン国際ITカレッジ"
+target="_blank" rel="noopener">
+学校情報を検索
+</a>
+
+<a class="button"
+href="https://www.google.com/maps/search/?api=1&query=専門学校ニホン国際ITカレッジ"
+target="_blank" rel="noopener">
+📍 学校の場所
+</a>
+
+<div class="notice">
+この学校紹介は学生個人による紹介です。
+入学条件・学費などは学校へ直接ご確認ください。
+</div>
+
+</div>
+
+</section>
+
+
+<!-- IT LEARNING -->
+
+<section id="learning">
+
+<h2>🌐 IT学習センター</h2>
 
 <input type="search"
-       id="search"
-       placeholder="IT用語を検索してください..."
-       oninput="searchTopics()">
+id="search"
+placeholder="IT用語を検索..."
+oninput="searchTopics()">
 
-<div class="grid" id="topics">
+<div class="grid">
 
 <div class="skill-card topic">
 
-<h3>💻 Programming</h3>
+<h3>Programming プログラミング</h3>
 
 <p>
 コンピューターに命令するための
@@ -430,7 +574,7 @@ Java、HTML、CSS、JavaScript、ネットワーク、
 </p>
 
 <label>
-<input type="checkbox" class="learn" value="programming">
+<input type="checkbox" class="learn" value="program">
 学習完了
 </label>
 
@@ -438,10 +582,10 @@ Java、HTML、CSS、JavaScript、ネットワーク、
 
 <div class="skill-card topic">
 
-<h3>🌐 Network</h3>
+<h3>Network ネットワーク</h3>
 
 <p>
-コンピューター同士を接続して
+コンピューター同士を接続し、
 情報をやり取りする仕組みです。
 IP、DNS、TCP/IPなどがあります。
 </p>
@@ -455,7 +599,7 @@ IP、DNS、TCP/IPなどがあります。
 
 <div class="skill-card topic">
 
-<h3>🔒 Security</h3>
+<h3>Security セキュリティ</h3>
 
 <p>
 ウイルスや不正アクセスから
@@ -471,12 +615,11 @@ IP、DNS、TCP/IPなどがあります。
 
 <div class="skill-card topic">
 
-<h3>🗄 Database</h3>
+<h3>Database データベース</h3>
 
 <p>
 データを保存、検索、更新、
 管理するための仕組みです。
-SQLなどを使用します。
 </p>
 
 <label>
@@ -488,10 +631,10 @@ SQLなどを使用します。
 
 <div class="skill-card topic">
 
-<h3>☁ Cloud Computing</h3>
+<h3>Cloud Computing クラウド</h3>
 
 <p>
-インターネットを通して
+インターネットを通じて、
 サーバーやストレージを利用する技術です。
 </p>
 
@@ -504,10 +647,10 @@ SQLなどを使用します。
 
 <div class="skill-card topic">
 
-<h3>🤖 Artificial Intelligence</h3>
+<h3>AI 人工知能</h3>
 
 <p>
-AIはコンピューターを使って
+コンピューターを利用して、
 学習や予測などを行う技術です。
 </p>
 
@@ -520,7 +663,7 @@ AIはコンピューターを使って
 
 <div class="skill-card topic">
 
-<h3>🎨 Web Development</h3>
+<h3>Web Development Web制作</h3>
 
 <p>
 HTML、CSS、JavaScriptなどを使って
@@ -536,7 +679,7 @@ Webサイトを制作する技術です。
 
 <div class="skill-card topic">
 
-<h3>🖥 Computer Hardware</h3>
+<h3>Computer Hardware</h3>
 
 <p>
 CPU、RAM、SSDなど、
@@ -561,40 +704,48 @@ CPU、RAM、SSDなど、
 
 <section id="skills">
 
-<h2>⚡ My Skills</h2>
+<h2>⚡ IT Skills</h2>
 
-<div class="card">
+<div class="grid">
 
-<p>学習目標の進捗イメージ（自己評価の例）</p>
-
-<h3>HTML</h3>
-<div class="progress">
-<span style="width:80%"></span>
-</div>
-
-<h3>CSS</h3>
-<div class="progress">
-<span style="width:75%"></span>
-</div>
-
-<h3>JavaScript</h3>
-<div class="progress">
-<span style="width:60%"></span>
-</div>
-
+<div class="skill-card">
 <h3>Java</h3>
-<div class="progress">
-<span style="width:65%"></span>
+<p>基本文法・条件分岐・繰り返し処理</p>
 </div>
 
-<h3>Network</h3>
-<div class="progress">
-<span style="width:60%"></span>
+<div class="skill-card">
+<h3>HTML</h3>
+<p>Webページの基本構造</p>
 </div>
 
+<div class="skill-card">
+<h3>CSS</h3>
+<p>Webデザイン・レスポンシブ対応</p>
+</div>
+
+<div class="skill-card">
+<h3>JavaScript</h3>
+<p>Webページの動作・イベント処理</p>
+</div>
+
+<div class="skill-card">
+<h3>PHP</h3>
+<p>サーバーサイドプログラミングの基礎</p>
+</div>
+
+<div class="skill-card">
 <h3>Database</h3>
-<div class="progress">
-<span style="width:50%"></span>
+<p>SQL・データ管理の基礎</p>
+</div>
+
+<div class="skill-card">
+<h3>WordPress</h3>
+<p>Webサイト制作・管理</p>
+</div>
+
+<div class="skill-card">
+<h3>Microsoft Office</h3>
+<p>Word・Excel・PowerPoint</p>
 </div>
 
 </div>
@@ -612,14 +763,13 @@ CPU、RAM、SSDなど、
 
 <div class="skill-card">
 
-<h3>IT WORLD 2.0</h3>
+<h3>IT WORLD 3.0</h3>
 
 <p>
-IT学習、クイズ、自動採点、学習進捗管理、
-コード練習などができるWebシステムです。
+IT学習・学校紹介・就職支援システム
 </p>
 
-<a href="#it-world" class="button">
+<a href="#learning" class="button">
 Open Project
 </a>
 
@@ -627,33 +777,720 @@ Open Project
 
 <div class="skill-card">
 
-<h3>Java Simple Calculator</h3>
+<h3>Web Calculator</h3>
 
-<p>
-Javaの基本文法、条件分岐、
-四則演算を学ぶための制作物です。
-</p>
+<p>JavaScriptによる四則演算</p>
 
 <a href="#calculator" class="button">
-Try Web Demo
+Try Calculator
 </a>
 
 </div>
 
 <div class="skill-card">
 
-<h3>IT Interview Practice</h3>
+<h3>Interview Practice</h3>
 
-<p>
-日本語でITエンジニアの面接を
-練習するための学習システムです。
-</p>
+<p>ITエンジニアの面接練習</p>
 
 <a href="#interview" class="button">
 Start Practice
 </a>
 
 </div>
+
+</div>
+
+</section>
+
+
+<!-- JOB SEARCH -->
+
+<section id="jobs">
+
+<h2>💼 求人検索システム</h2>
+
+<div class="card">
+
+<h3>あなたに合った仕事を探しましょう</h3>
+
+<p>
+日本で仕事を探している学生や外国人を
+サポートする求人検索機能です。
+</p>
+
+<label for="jobKeyword">希望職種</label>
+
+<input type="text"
+id="jobKeyword"
+placeholder="例：ITエンジニア">
+
+<label for="jobLocation">希望勤務地</label>
+
+<select id="jobLocation">
+
+<option value="">全国</option>
+<option>東京都</option>
+<option>千葉県</option>
+<option>埼玉県</option>
+<option>神奈川県</option>
+<option>大阪府</option>
+<option>愛知県</option>
+<option>福岡県</option>
+<option>北海道</option>
+<option>沖縄県</option>
+
+</select>
+
+<label for="jobType">雇用形態・条件</label>
+
+<select id="jobType">
+
+<option>新卒</option>
+<option>正社員</option>
+<option>アルバイト</option>
+<option>契約社員</option>
+<option>未経験歓迎</option>
+<option>外国人歓迎</option>
+
+</select>
+
+<button onclick="searchJobs()">
+🔍 求人を検索
+</button>
+
+</div>
+
+<div class="grid">
+
+<div class="skill-card">
+
+<h3>💻 ITエンジニア</h3>
+
+<p>IT関連の仕事</p>
+
+<button onclick="quickJob('ITエンジニア')">
+求人を見る
+</button>
+
+</div>
+
+<div class="skill-card">
+
+<h3>システムエンジニア</h3>
+
+<p>システム開発の仕事</p>
+
+<button onclick="quickJob('システムエンジニア')">
+求人を見る
+</button>
+
+</div>
+
+<div class="skill-card">
+
+<h3>Webエンジニア</h3>
+
+<p>Webサイト開発の仕事</p>
+
+<button onclick="quickJob('Webエンジニア')">
+求人を見る
+</button>
+
+</div>
+
+<div class="skill-card">
+
+<h3>外国人向け求人</h3>
+
+<p>外国人歓迎の仕事</p>
+
+<button onclick="quickJob('外国人歓迎')">
+求人を見る
+</button>
+
+</div>
+
+<div class="skill-card">
+
+<h3>アルバイト</h3>
+
+<p>学生向けの仕事</p>
+
+<button onclick="quickJob('学生 アルバイト')">
+求人を見る
+</button>
+
+</div>
+
+<div class="skill-card">
+
+<h3>ホテル・観光</h3>
+
+<p>ホテルや観光関連の仕事</p>
+
+<button onclick="quickJob('ホテル 外国人歓迎')">
+求人を見る
+</button>
+
+</div>
+
+<div class="skill-card">
+
+<h3>物流・倉庫</h3>
+
+<p>物流や倉庫の仕事</p>
+
+<button onclick="quickJob('物流 倉庫')">
+求人を見る
+</button>
+
+</div>
+
+<div class="skill-card">
+
+<h3>飲食店</h3>
+
+<p>レストランなどの仕事</p>
+
+<button onclick="quickJob('飲食店 外国人歓迎')">
+求人を見る
+</button>
+
+</div>
+
+</div>
+
+
+<h2>求人サイト一覧</h2>
+
+<div class="grid">
+
+<div class="skill-card">
+
+<h3>Indeed Japan</h3>
+
+<a href="https://jp.indeed.com/"
+class="button" target="_blank" rel="noopener">
+求人検索
+</a>
+
+</div>
+
+<div class="skill-card">
+
+<h3>マイナビ</h3>
+
+<a href="https://job.mynavi.jp/"
+class="button" target="_blank" rel="noopener">
+新卒採用
+</a>
+
+</div>
+
+<div class="skill-card">
+
+<h3>リクナビ</h3>
+
+<a href="https://job.rikunabi.com/"
+class="button" target="_blank" rel="noopener">
+就職活動
+</a>
+
+</div>
+
+<div class="skill-card">
+
+<h3>ハローワーク</h3>
+
+<a href="https://www.hellowork.mhlw.go.jp/"
+class="button" target="_blank" rel="noopener">
+仕事を探す
+</a>
+
+</div>
+
+<div class="skill-card">
+
+<h3>Daijob</h3>
+
+<a href="https://www.daijob.com/"
+class="button" target="_blank" rel="noopener">
+外国人向け求人
+</a>
+
+</div>
+
+<div class="skill-card">
+
+<h3>GaijinPot Jobs</h3>
+
+<a href="https://jobs.gaijinpot.com/"
+class="button" target="_blank" rel="noopener">
+求人を見る
+</a>
+
+</div>
+
+<div class="skill-card">
+
+<h3>Green</h3>
+
+<a href="https://www.green-japan.com/"
+class="button" target="_blank" rel="noopener">
+IT業界求人
+</a>
+
+</div>
+
+<div class="skill-card">
+
+<h3>Wantedly</h3>
+
+<a href="https://www.wantedly.com/"
+class="button" target="_blank" rel="noopener">
+企業を探す
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- CAREER SUPPORT -->
+
+<section id="career">
+
+<h2>🤝 就職支援センター</h2>
+
+<div class="card">
+
+<h3>まだ仕事が見つかっていない方へ</h3>
+
+<p>
+日本で就職したい学生や外国人のために、
+求人検索、履歴書作成、面接練習、
+応募管理などの情報を提供します。
+</p>
+
+<h3>就職活動の流れ</h3>
+
+<p>STEP 1：自分のスキルを確認する</p>
+<p>STEP 2：履歴書を作成する</p>
+<p>STEP 3：企業を探す</p>
+<p>STEP 4：求人に応募する</p>
+<p>STEP 5：面接の準備をする</p>
+<p>STEP 6：面接を受ける</p>
+<p>STEP 7：内定・入社準備</p>
+
+<a href="#jobs" class="button">
+求人検索
+</a>
+
+<a href="#resume" class="button">
+履歴書作成
+</a>
+
+<a href="#interview" class="button">
+面接練習
+</a>
+
+<a href="#applications" class="button">
+応募管理
+</a>
+
+<div class="notice">
+
+当サイトは学生個人の卒業制作です。
+職業紹介、雇用の保証、企業への代理応募は
+行っていません。
+
+就労できる職種や時間については、
+在留資格と資格外活動許可をご確認ください。
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- RESUME -->
+
+<section id="resume">
+
+<h2>📄 履歴書・職務経歴メモ作成</h2>
+
+<div class="card">
+
+<label for="cvName">氏名</label>
+<input id="cvName" type="text">
+
+<label for="cvKana">フリガナ</label>
+<input id="cvKana" type="text">
+
+<label for="cvEmail">メールアドレス</label>
+<input id="cvEmail" type="email">
+
+<label for="cvSchool">学校名</label>
+
+<input id="cvSchool" type="text">
+
+<label for="cvJapanese">日本語能力</label>
+
+<select id="cvJapanese">
+
+<option>未取得</option>
+<option>JLPT N5</option>
+<option>JLPT N4</option>
+<option>JLPT N3</option>
+<option>JLPT N2</option>
+<option>JLPT N1</option>
+
+</select>
+
+<label for="cvSkills">ITスキル</label>
+
+<textarea id="cvSkills" rows="4"></textarea>
+
+<label for="cvExperience">職務経歴</label>
+
+<textarea id="cvExperience" rows="4"></textarea>
+
+<label for="cvReason">志望動機</label>
+
+<textarea id="cvReason" rows="4"></textarea>
+
+<label for="cvPR">自己PR</label>
+
+<textarea id="cvPR" rows="4"></textarea>
+
+<button onclick="createResume()">
+履歴書メモ作成
+</button>
+
+<button onclick="downloadResume()">
+ダウンロード
+</button>
+
+<h3>作成結果</h3>
+
+<textarea id="resumeResult"
+rows="18" readonly></textarea>
+
+<p>
+※ 入力情報は自動送信されません。
+企業指定の履歴書様式は別途ご確認ください。
+</p>
+
+</div>
+
+</section>
+
+
+<!-- APPLICATION MANAGEMENT -->
+
+<section id="applications">
+
+<h2>📋 応募管理システム</h2>
+
+<div class="card">
+
+<input type="text"
+id="companyName"
+placeholder="会社名">
+
+<input type="text"
+id="jobPosition"
+placeholder="応募職種">
+
+<label for="applicationDate">応募日</label>
+
+<input type="date" id="applicationDate">
+
+<select id="applicationStatus">
+
+<option>応募予定</option>
+<option>応募済み</option>
+<option>書類選考中</option>
+<option>一次面接</option>
+<option>二次面接</option>
+<option>内定</option>
+<option>不採用</option>
+
+</select>
+
+<button onclick="addApplication()">
+応募情報を登録
+</button>
+
+<h3>応募履歴</h3>
+
+<div id="applicationList"></div>
+
+<button onclick="downloadApplications()">
+CSVダウンロード
+</button>
+
+<p>
+応募情報は使用中のブラウザに保存されます。
+</p>
+
+</div>
+
+</section>
+
+
+<!-- JAPANESE -->
+
+<section id="japanese">
+
+<h2>🇯🇵 日本語学習センター</h2>
+
+<div class="grid">
+
+<div class="skill-card">
+<h3>JLPT N5</h3>
+<p>基本的な日本語</p>
+<p>例：私は学生です。</p>
+</div>
+
+<div class="skill-card">
+<h3>JLPT N4</h3>
+<p>日常生活の日本語</p>
+<p>例：日本で働きたいです。</p>
+</div>
+
+<div class="skill-card">
+<h3>JLPT N3</h3>
+<p>日常会話・読解</p>
+<p>例：毎日勉強するようにしています。</p>
+</div>
+
+<div class="skill-card">
+<h3>JLPT N2</h3>
+<p>幅広い場面の日本語</p>
+<p>例：努力した結果、合格することができました。</p>
+</div>
+
+<div class="skill-card">
+<h3>JLPT N1</h3>
+<p>高度な日本語</p>
+<p>例：状況に応じて柔軟に対応します。</p>
+</div>
+
+<div class="skill-card">
+<h3>ビジネス日本語</h3>
+<p>敬語・報告・連絡・相談</p>
+<p>例：よろしくお願いいたします。</p>
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>IT日本語単語帳</h3>
+
+<details>
+<summary>開発（かいはつ）</summary>
+<p>Development — विकास</p>
+</details>
+
+<details>
+<summary>設計（せっけい）</summary>
+<p>Design — डिजाइन</p>
+</details>
+
+<details>
+<summary>要件定義（ようけんていぎ）</summary>
+<p>Requirements Definition</p>
+</details>
+
+<details>
+<summary>実装（じっそう）</summary>
+<p>Implementation — कार्यान्वयन</p>
+</details>
+
+<details>
+<summary>検証（けんしょう）</summary>
+<p>Verification — परीक्षण</p>
+</details>
+
+<details>
+<summary>障害（しょうがい）</summary>
+<p>System failure — प्रणालीमा समस्या</p>
+</details>
+
+<details>
+<summary>保守（ほしゅ）</summary>
+<p>Maintenance — मर्मत</p>
+</details>
+
+<a href="https://www.jlpt.jp/"
+target="_blank" rel="noopener" class="button">
+JLPT公式サイト
+</a>
+
+</div>
+
+</section>
+
+
+<!-- QUIZ -->
+
+<section id="quiz">
+
+<h2>📝 IT模擬試験</h2>
+
+<div class="card">
+
+<form id="quizForm">
+
+<h3>Q1. Webページの構造を作る言語は？</h3>
+
+<label>
+<input type="radio" name="q1" value="1"> HTML
+</label>
+
+<label>
+<input type="radio" name="q1" value="0"> CSS
+</label>
+
+<label>
+<input type="radio" name="q1" value="0"> Java
+</label>
+
+
+<h3>Q2. Webページのデザインを作る言語は？</h3>
+
+<label>
+<input type="radio" name="q2" value="0"> Java
+</label>
+
+<label>
+<input type="radio" name="q2" value="1"> CSS
+</label>
+
+<label>
+<input type="radio" name="q2" value="0"> SQL
+</label>
+
+
+<h3>Q3. DNSの主な役割は？</h3>
+
+<label>
+<input type="radio" name="q3" value="1">
+ドメイン名とIPアドレスの対応
+</label>
+
+<label>
+<input type="radio" name="q3" value="0">
+写真の編集
+</label>
+
+
+<h3>Q4. データベースで使う言語は？</h3>
+
+<label>
+<input type="radio" name="q4" value="1"> SQL
+</label>
+
+<label>
+<input type="radio" name="q4" value="0"> HTML
+</label>
+
+
+<h3>Q5. CPUの役割は？</h3>
+
+<label>
+<input type="radio" name="q5" value="1">
+データの処理と計算
+</label>
+
+<label>
+<input type="radio" name="q5" value="0">
+印刷
+</label>
+
+
+<h3>Q6. JavaScriptの主な役割は？</h3>
+
+<label>
+<input type="radio" name="q6" value="1">
+Webページの動作を制御する
+</label>
+
+<label>
+<input type="radio" name="q6" value="0">
+電源を供給する
+</label>
+
+
+<h3>Q7. 情報を守る技術は？</h3>
+
+<label>
+<input type="radio" name="q7" value="1">
+セキュリティ
+</label>
+
+<label>
+<input type="radio" name="q7" value="0">
+印刷技術
+</label>
+
+
+<h3>Q8. RAMとは？</h3>
+
+<label>
+<input type="radio" name="q8" value="1">
+一時的にデータを保存するメモリ
+</label>
+
+<label>
+<input type="radio" name="q8" value="0">
+キーボード
+</label>
+
+
+<h3>Q9. クラウドとは？</h3>
+
+<label>
+<input type="radio" name="q9" value="1">
+インターネットを通じてサービスを利用する技術
+</label>
+
+<label>
+<input type="radio" name="q9" value="0">
+画面の明るさ
+</label>
+
+
+<h3>Q10. AIとは？</h3>
+
+<label>
+<input type="radio" name="q10" value="1">
+人工知能
+</label>
+
+<label>
+<input type="radio" name="q10" value="0">
+電源装置
+</label>
+
+<button type="button" onclick="checkQuiz()">
+採点する
+</button>
+
+<button type="reset"
+onclick="document.getElementById('quizResult').textContent=''">
+もう一度
+</button>
+
+<p id="quizResult" class="result"></p>
+
+</form>
 
 </div>
 
@@ -668,22 +1505,22 @@ Start Practice
 
 <div class="card">
 
-<p>JavaScript版の計算機です。</p>
-
 <input type="number" id="number1" placeholder="数字1">
 
 <select id="operator">
-    <option value="+">足し算 ＋</option>
-    <option value="-">引き算 −</option>
-    <option value="*">掛け算 ×</option>
-    <option value="/">割り算 ÷</option>
+
+<option value="+">足し算 ＋</option>
+<option value="-">引き算 −</option>
+<option value="*">掛け算 ×</option>
+<option value="/">割り算 ÷</option>
+
 </select>
 
 <input type="number" id="number2" placeholder="数字2">
 
-<button onclick="calculate()">計算する</button>
-
-<button onclick="clearCalculator()">クリア</button>
+<button onclick="calculate()">
+計算する
+</button>
 
 <p id="calcResult" class="result"></p>
 
@@ -692,80 +1529,7 @@ Start Practice
 </section>
 
 
-<!-- QUIZ -->
-
-<section id="quiz">
-
-<h2>📝 IT Quiz</h2>
-
-<div class="card">
-
-<form id="quizForm">
-
-<h3>Q1. Webページの構造を作る言語は？</h3>
-
-<label><input type="radio" name="q1" value="1"> HTML</label>
-
-<label><input type="radio" name="q1" value="0"> CSS</label>
-
-<label><input type="radio" name="q1" value="0"> Java</label>
-
-
-<h3>Q2. Webページのデザインを作る言語は？</h3>
-
-<label><input type="radio" name="q2" value="0"> Java</label>
-
-<label><input type="radio" name="q2" value="1"> CSS</label>
-
-<label><input type="radio" name="q2" value="0"> SQL</label>
-
-
-<h3>Q3. DNSの主な役割は？</h3>
-
-<label><input type="radio" name="q3" value="1"> ドメイン名とIPアドレスの対応</label>
-
-<label><input type="radio" name="q3" value="0"> 写真の編集</label>
-
-<label><input type="radio" name="q3" value="0"> 電源の管理</label>
-
-
-<h3>Q4. データベースで使われる言語は？</h3>
-
-<label><input type="radio" name="q4" value="0"> CSS</label>
-
-<label><input type="radio" name="q4" value="1"> SQL</label>
-
-<label><input type="radio" name="q4" value="0"> HTML</label>
-
-
-<h3>Q5. CPUの役割は？</h3>
-
-<label><input type="radio" name="q5" value="1"> データの処理と計算</label>
-
-<label><input type="radio" name="q5" value="0"> 印刷する</label>
-
-<label><input type="radio" name="q5" value="0"> 画面を表示するだけ</label>
-
-<br>
-
-<button type="button" onclick="checkQuiz()">
-採点する
-</button>
-
-<button type="reset" onclick="resetQuiz()">
-もう一度
-</button>
-
-<p id="quizResult" class="result"></p>
-
-</form>
-
-</div>
-
-</section>
-
-
-<!-- LIVE CODE EDITOR -->
+<!-- CODE EDITOR -->
 
 <section id="editor">
 
@@ -774,13 +1538,13 @@ Start Practice
 <div class="card">
 
 <p>
-HTML、CSS、JavaScriptを書いて、
+HTML、CSS、JavaScriptを書いて
 実行結果を確認できます。
 </p>
 
 <textarea id="codeEditor" spellcheck="false"><h1>Hello IT World!</h1>
 
-<p>プログラミングを勉強しましょう。</p>
+<p>ITを楽しく勉強しましょう。</p>
 
 <style>
 h1 {
@@ -788,19 +1552,21 @@ h1 {
 }
 </style>
 
-<button onclick="alert('Hello!')">Click Me</button></textarea>
+<button onclick="alert('Hello!')">Click</button></textarea>
 
 <button onclick="runCode()">
-▶ コードを実行
+▶ コード実行
 </button>
 
-<button onclick="resetCode()">
+<button onclick="clearCode()">
 クリア
 </button>
 
-<h3>実行結果 / Preview</h3>
+<h3>Preview</h3>
 
-<iframe id="preview" title="Code Preview" sandbox="allow-scripts allow-modals"></iframe>
+<iframe id="preview"
+title="Code Preview"
+sandbox="allow-scripts allow-modals"></iframe>
 
 </div>
 
@@ -811,7 +1577,7 @@ h1 {
 
 <section id="interview">
 
-<h2>🎤 IT Interview Practice</h2>
+<h2>🎤 IT面接練習</h2>
 
 <div class="card">
 
@@ -820,16 +1586,15 @@ h1 {
 <summary>Q1. 自己紹介をお願いします。</summary>
 
 <p>
-ROSHAN BKです。現在、専門学校でITについて
-勉強しています。将来はITエンジニアとして
-働きたいです。
+現在、専門学校でITを勉強しています。
+将来はITエンジニアとして働きたいです。
 </p>
 
 </details>
 
 <details>
 
-<summary>Q2. 得意なプログラミング言語は何ですか。</summary>
+<summary>Q2. 得意なプログラミング言語は？</summary>
 
 <p>
 Javaです。学校で基本文法や条件分岐、
@@ -844,29 +1609,83 @@ Javaです。学校で基本文法や条件分岐、
 
 <p>
 私の長所は、真面目で最後まで諦めないことです。
-難しいことがあっても努力を続けます。
 </p>
 
 </details>
 
 <details>
 
-<summary>Q4. なぜITエンジニアになりたいですか。</summary>
+<summary>Q4. あなたの短所は何ですか。</summary>
 
 <p>
-ITの技術に興味があり、システムや
-Webサイトを作る仕事がしたいからです。
+心配しすぎることです。
+最近は、計画を立てて行動するようにしています。
 </p>
 
 </details>
 
 <details>
 
-<summary>Q5. 将来の目標は何ですか。</summary>
+<summary>Q5. なぜ日本で働きたいですか。</summary>
 
 <p>
-技術と日本語能力を高め、
-会社に貢献できるITエンジニアになりたいです。
+日本の技術に興味があり、
+ITエンジニアとして成長したいからです。
+</p>
+
+</details>
+
+<details>
+
+<summary>Q6. 将来の目標は何ですか。</summary>
+
+<p>
+ITの技術と日本語能力を高め、
+会社に貢献できるエンジニアになりたいです。
+</p>
+
+</details>
+
+<details>
+
+<summary>Q7. 学校で何を勉強していますか。</summary>
+
+<p>
+Java、HTML、CSS、JavaScript、
+ネットワークなどを勉強しています。
+</p>
+
+</details>
+
+<details>
+
+<summary>Q8. チームで仕事ができますか。</summary>
+
+<p>
+はい。メンバーと協力し、
+責任を持って仕事をしたいです。
+</p>
+
+</details>
+
+<details>
+
+<summary>Q9. どんな制作物を作りましたか。</summary>
+
+<p>
+IT学習、学校紹介、就職支援などの
+機能を持つWebサイトを制作しました。
+</p>
+
+</details>
+
+<details>
+
+<summary>Q10. 何か質問はありますか。</summary>
+
+<p>
+入社までに勉強しておいた方が
+よいことはありますか。
 </p>
 
 </details>
@@ -886,31 +1705,15 @@ Webサイトを作る仕事がしたいからです。
 
 <h3>専門学校ニホン国際ITカレッジ</h3>
 
-<p>専攻：IT・プログラミング</p>
-
 <p>卒業予定：2027年3月</p>
 
-<p>
-学習内容：Java、HTML、CSS、JavaScript、
-ネットワーク、データベース
-</p>
-
-<hr>
+<p>専攻：IT・プログラミング</p>
 
 <h3>日本語能力</h3>
 
 <p>JLPT N3 取得</p>
 
 <p>JLPT N2 取得に向けて勉強中</p>
-
-<hr>
-
-<h3>Other Skills</h3>
-
-<p>
-Word / Excel / PowerPoint /
-WordPress / PC Hardware
-</p>
 
 </div>
 
@@ -921,53 +1724,63 @@ WordPress / PC Hardware
 
 <section id="contact">
 
-<h2>📩 Contact</h2>
+<h2>📩 Contact & 就職相談</h2>
 
 <div class="card">
 
 <h3>お問い合わせ</h3>
 
-<p>👤 Name: ROSHAN BK</p>
+<p>制作者：ROSHAN BK</p>
 
 <p>
-📧 Email:
+Email:
 <a href="mailto:Roshanbk1973@gmail.com">
 Roshanbk1973@gmail.com
 </a>
 </p>
 
-<p>📍 所在地：千葉県松戸市</p>
+<p>所在地：千葉県松戸市</p>
 
-<hr>
-
-<h3>お問い合わせフォーム</h3>
+<p>
+サイトに関する質問や改善のご意見を
+お送りください。
+</p>
 
 <form action="https://formspree.io/f/mgaooley"
-      method="POST">
+method="POST">
 
-<label for="name">お名前</label>
+<label for="contactName">お名前</label>
 
-<input type="text"
-       id="name"
-       name="name"
-       placeholder="お名前"
-       required>
+<input id="contactName"
+type="text" name="name" required>
 
-<label for="email">メールアドレス</label>
+<label for="contactEmail">メールアドレス</label>
 
-<input type="email"
-       id="email"
-       name="email"
-       placeholder="メールアドレス"
-       required>
+<input id="contactEmail"
+type="email" name="email" required>
 
-<label for="message">メッセージ</label>
+<label for="contactCategory">お問い合わせ内容</label>
 
-<textarea id="message"
-          name="message"
-          rows="5"
-          placeholder="メッセージ"
-          required></textarea>
+<select id="contactCategory" name="category">
+
+<option>IT学習について</option>
+<option>学校紹介について</option>
+<option>求人情報について</option>
+<option>就職活動について</option>
+<option>Webサイトについて</option>
+<option>その他</option>
+
+</select>
+
+<label for="contactMessage">メッセージ</label>
+
+<textarea id="contactMessage"
+name="message" rows="6" required></textarea>
+
+<p>
+個人番号、在留カード番号、パスポート番号などの
+重要な個人情報は送信しないでください。
+</p>
 
 <button type="submit">
 送信する
@@ -984,20 +1797,28 @@ Roshanbk1973@gmail.com
 
 <footer>
 
-<h3>IT WORLD 2.0</h3>
+<h2 style="color:white;border:none">
+IT WORLD 3.0
+</h2>
+
+<p>IT学習・学校紹介・就職支援システム</p>
 
 <p>2026年度 卒業制作</p>
 
 <p>専門学校ニホン国際ITカレッジ</p>
 
-<p>© 2026 ROSHAN BK</p>
+<p>Developed by ROSHAN BK</p>
+
+<p>© 2026 IT WORLD. All Rights Reserved.</p>
+
+<p>学生個人の制作サイトです。</p>
 
 </footer>
 
 
 <button id="topButton"
-        aria-label="ページの先頭へ"
-        onclick="window.scrollTo({top:0,behavior:'smooth'})">
+aria-label="ページの先頭へ"
+onclick="window.scrollTo({top:0,behavior:'smooth'})">
 
 ↑
 
@@ -1009,19 +1830,33 @@ Roshanbk1973@gmail.com
 // データ保存
 
 function saveData(key, value) {
+
     try {
+
         localStorage.setItem(key, value);
-    } catch (error) {
-        console.log("保存できませんでした");
+
+        return true;
+
+    } catch(error) {
+
+        return false;
+
     }
+
 }
 
 function loadData(key, fallback) {
+
     try {
+
         return localStorage.getItem(key) || fallback;
-    } catch (error) {
+
+    } catch(error) {
+
         return fallback;
+
     }
+
 }
 
 
@@ -1040,18 +1875,52 @@ function toggleDark() {
 }
 
 if (loadData("itworldTheme", "light") === "dark") {
+
     document.body.classList.add("dark");
+
 }
+
+
+// 言語切替（メインメッセージ）
+
+function changeLanguage() {
+
+    const language =
+        document.getElementById("language").value;
+
+    const messages = {
+
+        ja: "ITを学び、日本で働き、未来をつくる。",
+
+        en: "Learn IT, work in Japan and build your future.",
+
+        ne: "IT सिकौँ, जापानमा काम गरौँ र भविष्य बनाऔँ।",
+
+        hi: "IT सीखें, जापान में काम करें और भविष्य बनाएं।"
+
+    };
+
+    document.getElementById("welcomeText").textContent =
+        messages[language];
+
+    saveData("itworldLanguage", language);
+
+}
+
+document.getElementById("language").value =
+    loadData("itworldLanguage", "ja");
+
+changeLanguage();
 
 
 // 時計
 
 function updateClock() {
 
-    const now = new Date();
-
     document.getElementById("clock").textContent =
-        now.toLocaleString("ja-JP");
+        new Date().toLocaleString("ja-JP", {
+            timeZone: "Asia/Tokyo"
+        });
 
 }
 
@@ -1060,16 +1929,18 @@ setInterval(updateClock, 1000);
 updateClock();
 
 
-// IT用語検索
+// IT検索
 
 function searchTopics() {
 
-    const keyword = document.getElementById("search")
+    const keyword =
+        document.getElementById("search")
         .value.toLowerCase().trim();
 
     let count = 0;
 
-    document.querySelectorAll(".topic").forEach(function(card) {
+    document.querySelectorAll(".topic")
+    .forEach(function(card) {
 
         const match = card.textContent
             .toLowerCase().includes(keyword);
@@ -1088,142 +1959,6 @@ function searchTopics() {
 }
 
 
-// 計算機
-
-function calculate() {
-
-    const first = document.getElementById("number1").value;
-
-    const second = document.getElementById("number2").value;
-
-    const operator = document.getElementById("operator").value;
-
-    const output = document.getElementById("calcResult");
-
-    if (first === "" || second === "") {
-
-        output.textContent = "数字を入力してください。";
-
-        return;
-    }
-
-    const a = Number(first);
-    const b = Number(second);
-
-    let result;
-
-    switch(operator) {
-
-        case "+":
-            result = a + b;
-            break;
-
-        case "-":
-            result = a - b;
-            break;
-
-        case "*":
-            result = a * b;
-            break;
-
-        case "/":
-
-            if (b === 0) {
-
-                output.textContent = "0で割ることはできません。";
-
-                return;
-            }
-
-            result = a / b;
-            break;
-    }
-
-    output.textContent = "計算結果：" + result;
-
-}
-
-function clearCalculator() {
-
-    document.getElementById("number1").value = "";
-
-    document.getElementById("number2").value = "";
-
-    document.getElementById("calcResult").textContent = "";
-
-}
-
-
-// クイズ採点
-
-let memoryBest = Number(loadData("itworldBest", "0")) || 0;
-
-document.getElementById("bestScore").textContent =
-    memoryBest + "%";
-
-function checkQuiz() {
-
-    let score = 0;
-
-    for (let i = 1; i <= 5; i++) {
-
-        const answer = document.querySelector(
-            'input[name="q' + i + '"]:checked'
-        );
-
-        if (!answer) {
-
-            document.getElementById("quizResult").textContent =
-                "すべての問題に回答してください。";
-
-            return;
-
-        }
-
-        score += Number(answer.value);
-
-    }
-
-    const percentage = score * 20;
-
-    document.getElementById("quizResult").textContent =
-        "結果：" + score + " / 5　(" + percentage + "%)";
-
-    memoryBest = Math.max(memoryBest, percentage);
-
-    saveData("itworldBest", memoryBest);
-
-    document.getElementById("bestScore").textContent =
-        memoryBest + "%";
-
-}
-
-function resetQuiz() {
-
-    document.getElementById("quizResult").textContent = "";
-
-}
-
-
-// コード実行
-
-function runCode() {
-
-    const code = document.getElementById("codeEditor").value;
-
-    document.getElementById("preview").srcdoc = code;
-
-}
-
-function resetCode() {
-
-    document.getElementById("codeEditor").value = "";
-
-    document.getElementById("preview").srcdoc = "";
-
-}
-
-
 // 学習進捗管理
 
 const learning = document.querySelectorAll(".learn");
@@ -1232,7 +1967,9 @@ let completed = [];
 
 try {
 
-    completed = JSON.parse(loadData("itworldLearning", "[]"));
+    completed = JSON.parse(
+        loadData("itworldLearning", "[]")
+    );
 
     if (!Array.isArray(completed)) {
         completed = [];
@@ -1255,12 +1992,14 @@ learning.forEach(function(item) {
 function updateProgress() {
 
     const checked = Array.from(learning)
-        .filter(function(item) {
-            return item.checked;
-        })
-        .map(function(item) {
-            return item.value;
-        });
+
+    .filter(function(item) {
+        return item.checked;
+    })
+
+    .map(function(item) {
+        return item.value;
+    });
 
     const progress = Math.round(
         checked.length / learning.length * 100
@@ -1269,15 +2008,535 @@ function updateProgress() {
     document.getElementById("learningPercent").textContent =
         progress + "%";
 
+    document.getElementById("learningBar").style.width =
+        progress + "%";
+
     saveData("itworldLearning", JSON.stringify(checked));
 
 }
 
 updateProgress();
 
+
+// 求人検索
+
+function searchJobs() {
+
+    const keyword =
+        document.getElementById("jobKeyword").value.trim();
+
+    const location =
+        document.getElementById("jobLocation").value;
+
+    const type =
+        document.getElementById("jobType").value;
+
+    if (!keyword) {
+
+        alert("希望職種を入力してください。");
+
+        return;
+
+    }
+
+    const url = "https://jp.indeed.com/jobs?q="
+        + encodeURIComponent(keyword + " " + type)
+        + "&l=" + encodeURIComponent(location);
+
+    window.open(url, "_blank", "noopener");
+
+}
+
+function quickJob(keyword) {
+
+    window.open(
+        "https://jp.indeed.com/jobs?q="
+        + encodeURIComponent(keyword),
+        "_blank",
+        "noopener"
+    );
+
+}
+
+
+// 履歴書作成
+
+function createResume() {
+
+    const name =
+        document.getElementById("cvName").value.trim();
+
+    if (!name) {
+
+        alert("氏名を入力してください。");
+
+        return false;
+
+    }
+
+    const result =
+
+        "履歴書・職務経歴メモ\n\n" +
+
+        "氏名：" + name + "\n\n" +
+
+        "フリガナ：" +
+        document.getElementById("cvKana").value + "\n\n" +
+
+        "メール：" +
+        document.getElementById("cvEmail").value + "\n\n" +
+
+        "学校名：" +
+        document.getElementById("cvSchool").value + "\n\n" +
+
+        "日本語能力：" +
+        document.getElementById("cvJapanese").value + "\n\n" +
+
+        "【ITスキル】\n" +
+        document.getElementById("cvSkills").value + "\n\n" +
+
+        "【職務経歴】\n" +
+        document.getElementById("cvExperience").value + "\n\n" +
+
+        "【志望動機】\n" +
+        document.getElementById("cvReason").value + "\n\n" +
+
+        "【自己PR】\n" +
+        document.getElementById("cvPR").value;
+
+    document.getElementById("resumeResult").value = result;
+
+    return true;
+
+}
+
+
+// ダウンロード
+
+function downloadFile(content, filename, type) {
+
+    const blob = new Blob([content], {type: type});
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+
+    link.href = url;
+
+    link.download = filename;
+
+    document.body.appendChild(link);
+
+    link.click();
+
+    link.remove();
+
+    setTimeout(function() {
+
+        URL.revokeObjectURL(url);
+
+    }, 1000);
+
+}
+
+function downloadResume() {
+
+    if (!createResume()) {
+        return;
+    }
+
+    downloadFile(
+
+        document.getElementById("resumeResult").value,
+
+        "履歴書メモ.txt",
+
+        "text/plain;charset=utf-8"
+
+    );
+
+}
+
+
+// 応募管理
+
+const statuses = [
+
+    "応募予定",
+    "応募済み",
+    "書類選考中",
+    "一次面接",
+    "二次面接",
+    "内定",
+    "不採用"
+
+];
+
+let applications = [];
+
+try {
+
+    applications = JSON.parse(
+        loadData("careerApplications", "[]")
+    );
+
+    if (!Array.isArray(applications)) {
+
+        applications = [];
+
+    }
+
+} catch(error) {
+
+    applications = [];
+
+}
+
+function addApplication() {
+
+    const company =
+        document.getElementById("companyName").value.trim();
+
+    const position =
+        document.getElementById("jobPosition").value.trim();
+
+    const date =
+        document.getElementById("applicationDate").value;
+
+    const status =
+        document.getElementById("applicationStatus").value;
+
+    if (!company || !position || !date) {
+
+        alert("すべての項目を入力してください。");
+
+        return;
+
+    }
+
+    applications.push({
+
+        company: company,
+        position: position,
+        date: date,
+        status: status
+
+    });
+
+    saveApplications();
+
+    showApplications();
+
+    document.getElementById("companyName").value = "";
+
+    document.getElementById("jobPosition").value = "";
+
+}
+
+function saveApplications() {
+
+    const saved = saveData(
+
+        "careerApplications",
+
+        JSON.stringify(applications)
+
+    );
+
+    if (!saved) {
+
+        alert("ブラウザにデータを保存できませんでした。");
+
+    }
+
+    updateDashboard();
+
+}
+
+function updateDashboard() {
+
+    document.getElementById("applicationCount")
+    .textContent = applications.length;
+
+    document.getElementById("offerCount")
+    .textContent = applications.filter(function(item) {
+
+        return item.status === "内定";
+
+    }).length;
+
+}
+
+function showApplications() {
+
+    const list =
+        document.getElementById("applicationList");
+
+    list.replaceChildren();
+
+    if (applications.length === 0) {
+
+        list.textContent = "応募情報はありません。";
+
+    }
+
+    applications.forEach(function(item, index) {
+
+        const card = document.createElement("div");
+
+        card.className = "card";
+
+        const title = document.createElement("h3");
+
+        title.textContent = item.company;
+
+        card.appendChild(title);
+
+        const info = document.createElement("p");
+
+        info.textContent =
+            item.position + " | " + item.date;
+
+        card.appendChild(info);
+
+        const select = document.createElement("select");
+
+        statuses.forEach(function(status) {
+
+            const option = document.createElement("option");
+
+            option.value = status;
+
+            option.textContent = status;
+
+            select.appendChild(option);
+
+        });
+
+        select.value = item.status;
+
+        select.onchange = function() {
+
+            applications[index].status = select.value;
+
+            saveApplications();
+
+        };
+
+        card.appendChild(select);
+
+        const button = document.createElement("button");
+
+        button.textContent = "削除";
+
+        button.onclick = function() {
+
+            if (confirm("削除しますか？")) {
+
+                applications.splice(index, 1);
+
+                saveApplications();
+
+                showApplications();
+
+            }
+
+        };
+
+        card.appendChild(button);
+
+        list.appendChild(card);
+
+    });
+
+    updateDashboard();
+
+}
+
+showApplications();
+
+
+// CSV出力
+
+function downloadApplications() {
+
+    function csvCell(value) {
+
+        let text = String(value);
+
+        if (/^[\s]*[=+\-@]/.test(text)) {
+
+            text = "'" + text;
+
+        }
+
+        return '"' + text.replace(/"/g, '""') + '"';
+
+    }
+
+    let csv = "会社名,職種,応募日,状況\r\n";
+
+    applications.forEach(function(item) {
+
+        csv += [
+
+            item.company,
+            item.position,
+            item.date,
+            item.status
+
+        ].map(csvCell).join(",") + "\r\n";
+
+    });
+
+    downloadFile(
+
+        "\uFEFF" + csv,
+
+        "応募管理.csv",
+
+        "text/csv;charset=utf-8"
+
+    );
+
+}
+
+
+// クイズ
+
+let bestScore = Number(
+    loadData("itworld3Best", "0")
+) || 0;
+
+document.getElementById("bestScore").textContent =
+    bestScore + "%";
+
+function checkQuiz() {
+
+    let score = 0;
+
+    for (let i = 1; i <= 10; i++) {
+
+        const answer = document.querySelector(
+            'input[name="q' + i + '"]:checked'
+        );
+
+        if (!answer) {
+
+            document.getElementById("quizResult").textContent =
+                "すべての問題に回答してください。";
+
+            return;
+
+        }
+
+        score += Number(answer.value);
+
+    }
+
+    const percentage = score * 10;
+
+    document.getElementById("quizResult").textContent =
+        "結果：" + score + "/10　" + percentage + "%";
+
+    bestScore = Math.max(bestScore, percentage);
+
+    saveData("itworld3Best", bestScore);
+
+    document.getElementById("bestScore").textContent =
+        bestScore + "%";
+
+}
+
+
+// 計算機
+
+function calculate() {
+
+    const first =
+        document.getElementById("number1").value;
+
+    const second =
+        document.getElementById("number2").value;
+
+    const operator =
+        document.getElementById("operator").value;
+
+    const output =
+        document.getElementById("calcResult");
+
+    if (first === "" || second === "") {
+
+        output.textContent =
+            "数字を入力してください。";
+
+        return;
+
+    }
+
+    const a = Number(first);
+
+    const b = Number(second);
+
+    let result;
+
+    switch(operator) {
+
+        case "+":
+            result = a + b;
+            break;
+
+        case "-":
+            result = a - b;
+            break;
+
+        case "*":
+            result = a * b;
+            break;
+
+        case "/":
+
+            if (b === 0) {
+
+                output.textContent =
+                    "0で割ることはできません。";
+
+                return;
+
+            }
+
+            result = a / b;
+
+            break;
+
+    }
+
+    output.textContent = "計算結果：" + result;
+
+}
+
+
+// コード実行
+
+function runCode() {
+
+    document.getElementById("preview").srcdoc =
+        document.getElementById("codeEditor").value;
+
+}
+
+function clearCode() {
+
+    document.getElementById("codeEditor").value = "";
+
+    document.getElementById("preview").srcdoc = "";
+
+}
+
 runCode();
 
 </script>
 
 </body>
+
 </html>
